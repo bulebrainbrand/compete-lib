@@ -29,12 +29,12 @@ impl WeightedGraph {
     /// // 0 -1- 1 -2- 2 -2- 3   4 -2- 5
     /// // |              |
     /// // --------1------|
-    /// let graph = WeightedGraph::from(vec![(0,1,1),(1,2,2),(2,3,2),(0,3,1),(4,5,2)]);
-    /// assert_eq!(Some(1), graph.get_node_distance(0,3)); // 0 -> 3
-    /// assert_eq!(Some(3), graph.get_node_distance(0,2)); // 0 -> 1 -> 2
-    /// assert_eq!(Some(1), graph.get_node_distance(1,0)); // 1 -> 0
-    /// assert_eq!(None, graph.get_node_distance(0,4)); // None,行く道がない
-    /// assert_eq!(Some(0), graph.get_node_distance(0,0))
+    /// let graph = WeightedGraph::from(vec![(0, 1, 1), (1, 2, 2), (2, 3, 2), (0, 3, 1), (4, 5, 2)]);
+    /// assert_eq!(Some(1), graph.get_node_distance(0, 3)); // 0 -> 3
+    /// assert_eq!(Some(3), graph.get_node_distance(0, 2)); // 0 -> 1 -> 2
+    /// assert_eq!(Some(1), graph.get_node_distance(1, 0)); // 1 -> 0
+    /// assert_eq!(None, graph.get_node_distance(0, 4)); // None,行く道がない
+    /// assert_eq!(Some(0), graph.get_node_distance(0, 0))
     /// ```
     pub fn get_node_distance(&self, from_node_index: usize, to_node_index: usize) -> Option<usize> {
         if from_node_index >= self.nodes.len() || to_node_index >= self.nodes.len() {
@@ -64,7 +64,8 @@ impl WeightedGraph {
     }
     /// ダイクストラ+経路復元でnode間の最短距離での経路を求めます。
     /// O((頂点の数 + 辺の数) log 頂点の数)
-    /// # Example
+    ///
+    /// # Examples
     /// ```rust
     /// # use::compete_lib::graph::weighted_graph::WeightedGraph;
     /// // 0 -- 1 -- 2 -- 3   4 -- 5
@@ -75,7 +76,9 @@ impl WeightedGraph {
     /// assert_eq!(Some(vec![0,1,2]), graph.get_node_route(0,2)); // 0 -> 1 -> 2
     /// assert_eq!(Some(vec![1,0]), graph.get_node_route(1,0)); // 1 -> 0
     /// assert_eq!(None, graph.get_node_route(0,4)); // None,行く道がない
-    /// assert_eq!(Some(vec![0]), graph.get_node_route(0,0))
+    /// assert_eq!(Some(vec![0]), graph.get_node_route(0,0));
+    /// assert_eq!(3, graph.get_node_route(0,2).unwrap().len()); // lenが始点終点含め通ったnode数になる
+    /// assert_eq!(2, graph.get_node_route(0,2).unwrap().len() - 1); // len - 1がedgeの重みを1としたときの距離になる
     /// ```
     pub fn get_node_route(
         &self,

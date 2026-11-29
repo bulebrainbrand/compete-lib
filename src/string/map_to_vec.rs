@@ -8,12 +8,15 @@ impl MapToVec for String {
     /// # Example
     /// ```rust
     /// # use crate::compete_lib::string::map_to_vec::MapToVec;
-    /// assert_eq!(vec![1,2,3],"abc".to_string().map_to_vec(|x| match x {
-    ///   'a' => 1,
-    ///   'b' => 2,
-    ///   'c' => 3,
-    ///   _ => 4
-    /// }))
+    /// assert_eq!(
+    ///     vec![1, 2, 3],
+    ///     "abc".to_string().map_to_vec(|x| match x {
+    ///         'a' => 1,
+    ///         'b' => 2,
+    ///         'c' => 3,
+    ///         _ => 4,
+    ///     })
+    /// )
     /// ```
     fn map_to_vec<T, F: Fn(char) -> T>(&self, func: F) -> Vec<T> {
         let mut vec = vec![];
@@ -30,7 +33,10 @@ impl MapToVec for String {
     /// # Example
     /// ```rust
     /// # use crate::compete_lib::string::map_to_vec::MapToVec;
-    /// assert_eq!(Some(vec![true,false,true]), "xox".to_string().map_to_bool_vec());
+    /// assert_eq!(
+    ///     Some(vec![true, false, true]),
+    ///     "xox".to_string().map_to_bool_vec()
+    /// );
     /// assert_eq!(None, "abc".to_string().map_to_bool_vec());
     /// ```
     fn map_to_bool_vec(&self) -> Option<Vec<bool>> {
@@ -53,12 +59,15 @@ impl MapToVec for &str {
     /// # Example
     /// ```rust
     /// # use crate::compete_lib::string::map_to_vec::MapToVec;
-    /// assert_eq!(vec![1,2,3],"abc".map_to_vec(|x| match x {
-    ///   'a' => 1,
-    ///   'b' => 2,
-    ///   'c' => 3,
-    ///   _ => 4
-    /// }))
+    /// assert_eq!(
+    ///     vec![1, 2, 3],
+    ///     "abc".map_to_vec(|x| match x {
+    ///         'a' => 1,
+    ///         'b' => 2,
+    ///         'c' => 3,
+    ///         _ => 4,
+    ///     })
+    /// )
     /// ```
     fn map_to_vec<T, F: Fn(char) -> T>(&self, func: F) -> Vec<T> {
         let mut vec = vec![];
@@ -75,7 +84,7 @@ impl MapToVec for &str {
     /// # Example
     /// ```rust
     /// # use crate::compete_lib::string::map_to_vec::MapToVec;
-    /// assert_eq!(Some(vec![true,false,true]), "xox".map_to_bool_vec());
+    /// assert_eq!(Some(vec![true, false, true]), "xox".map_to_bool_vec());
     /// assert_eq!(None, "abc".map_to_bool_vec());
     /// ```
     fn map_to_bool_vec(&self) -> Option<Vec<bool>> {
@@ -101,21 +110,15 @@ impl<S: MapToVec> MapNestStringToVec for Vec<S> {
     /// # Example
     /// ```rust
     /// # use crate::compete_lib::string::map_to_vec::MapNestStringToVec;
-    /// assert_eq!(vec![
-    ///   vec![1,2,3],
-    ///   vec![3,3,3],
-    ///   vec![3,2,1]
-    /// ],
-    /// vec![
-    ///   "abc",
-    ///   "ccc",
-    ///   "cba"
-    /// ].map_to_vec(|x| match x {
-    ///   'a' => 1,
-    ///   'b' => 2,
-    ///   'c' => 3,
-    ///   _ => 4
-    /// }))
+    /// assert_eq!(
+    ///     vec![vec![1, 2, 3], vec![3, 3, 3], vec![3, 2, 1]],
+    ///     vec!["abc", "ccc", "cba"].map_to_vec(|x| match x {
+    ///         'a' => 1,
+    ///         'b' => 2,
+    ///         'c' => 3,
+    ///         _ => 4,
+    ///     })
+    /// )
     /// ```
     fn map_to_vec<T, F: Fn(char) -> T>(&self, func: F) -> Vec<Vec<T>> {
         let mut outer = vec![];
@@ -132,16 +135,14 @@ impl<S: MapToVec> MapNestStringToVec for Vec<S> {
     /// # Example
     /// ```rust
     /// # use crate::compete_lib::string::map_to_vec::MapNestStringToVec;
-    /// assert_eq!(Some(vec![
-    ///   vec![true,false,true],
-    ///   vec![false,false,false],
-    ///   vec![true,true,true]]
-    /// ),
-    /// vec![
-    ///   "xox",
-    ///   "ooo",
-    ///   "xxx"
-    /// ].map_to_bool_vec());
+    /// assert_eq!(
+    ///     Some(vec![
+    ///         vec![true, false, true],
+    ///         vec![false, false, false],
+    ///         vec![true, true, true]
+    ///     ]),
+    ///     vec!["xox", "ooo", "xxx"].map_to_bool_vec()
+    /// );
     ///
     /// assert_eq!(None, vec!["abc"].map_to_bool_vec());
     /// ```

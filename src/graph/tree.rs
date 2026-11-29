@@ -42,10 +42,9 @@ impl Tree {
     /// # use compete_lib::graph::tree::Tree;
     /// // 1 -> 2 -> 3
     /// // |-> 4
-    /// let tree = Tree::from(&vec![(1,2),(2,3),(1,4)]);
-    /// assert_eq!(tree.get_diameter(),3)
+    /// let tree = Tree::from(&vec![(1, 2), (2, 3), (1, 4)]);
+    /// assert_eq!(tree.get_diameter(), 3)
     /// ```
-    ///
     ///
     pub fn get_diameter(&self) -> usize {
         let start = self.nodes.iter().position(|e| !e.is_empty()).unwrap_or(0);
@@ -76,8 +75,8 @@ impl Tree {
     /// # use compete_lib::graph::tree::Tree;
     /// // 1 -> 2 -> 3
     /// // |-> 4
-    /// let tree = Tree::from(&vec![(1,2),(2,3),(1,4)]);
-    /// assert_eq!(tree.get_fartest_node(1),(3,2))
+    /// let tree = Tree::from(&vec![(1, 2), (2, 3), (1, 4)]);
+    /// assert_eq!(tree.get_fartest_node(1), (3, 2))
     /// ```
     pub fn get_fartest_node(&self, node: usize) -> (usize, usize) {
         let distance = &self.get_node_distance(node);

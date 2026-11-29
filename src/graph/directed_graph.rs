@@ -28,12 +28,12 @@ impl DirectedGraph {
     /// // 0 -> 1 -> 2 -> 3   4 -> 5
     /// // |              ^
     /// // ---------------|
-    /// let graph = DirectedGraph::from(vec![(0,1),(1,2),(2,3),(0,3),(4,5)]);
-    /// assert_eq!(Some(1), graph.get_node_distance(0,3)); // 0 -> 3
-    /// assert_eq!(Some(2), graph.get_node_distance(0,2)); // 0 -> 1 -> 2
-    /// assert_eq!(None, graph.get_node_distance(0,4)); // None,行く道がない
-    /// assert_eq!(None, graph.get_node_distance(1,0)); // None,逆向きには進めない
-    /// assert_eq!(Some(0), graph.get_node_distance(0,0))
+    /// let graph = DirectedGraph::from(vec![(0, 1), (1, 2), (2, 3), (0, 3), (4, 5)]);
+    /// assert_eq!(Some(1), graph.get_node_distance(0, 3)); // 0 -> 3
+    /// assert_eq!(Some(2), graph.get_node_distance(0, 2)); // 0 -> 1 -> 2
+    /// assert_eq!(None, graph.get_node_distance(0, 4)); // None,行く道がない
+    /// assert_eq!(None, graph.get_node_distance(1, 0)); // None,逆向きには進めない
+    /// assert_eq!(Some(0), graph.get_node_distance(0, 0))
     /// ```
     pub fn get_node_distance(&self, from_node_index: usize, to_node_index: usize) -> Option<usize> {
         if from_node_index >= self.nodes.len() || to_node_index >= self.nodes.len() {
@@ -66,12 +66,12 @@ impl DirectedGraph {
     /// // 0 -> 1 -> 2 -> 3   4 -> 5
     /// // |              ^
     /// // ---------------|
-    /// let graph = DirectedGraph::from(vec![(0,1),(1,2),(2,3),(0,3),(4,5)]);
-    /// assert_eq!(Some(vec![0,3]), graph.get_node_route(0,3)); // 0 -> 3
-    /// assert_eq!(Some(vec![0,1,2]), graph.get_node_route(0,2)); // 0 -> 1 -> 2
-    /// assert_eq!(None, graph.get_node_route(0,4)); // None,行く道がない
-    /// assert_eq!(None, graph.get_node_route(1,0)); // None,逆向きには進めない
-    /// assert_eq!(Some(vec![0]), graph.get_node_route(0,0))
+    /// let graph = DirectedGraph::from(vec![(0, 1), (1, 2), (2, 3), (0, 3), (4, 5)]);
+    /// assert_eq!(Some(vec![0, 3]), graph.get_node_route(0, 3)); // 0 -> 3
+    /// assert_eq!(Some(vec![0, 1, 2]), graph.get_node_route(0, 2)); // 0 -> 1 -> 2
+    /// assert_eq!(None, graph.get_node_route(0, 4)); // None,行く道がない
+    /// assert_eq!(None, graph.get_node_route(1, 0)); // None,逆向きには進めない
+    /// assert_eq!(Some(vec![0]), graph.get_node_route(0, 0))
     /// ```
     pub fn get_node_route(
         &self,
