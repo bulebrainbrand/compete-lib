@@ -1,3 +1,4 @@
 target/
 .competitive-verifier
 verify_files.json
+result.json

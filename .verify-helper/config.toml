@@ -2,5 +2,5 @@
 # actually uses (the built-in one makes every file in the crate depend on all files).
 [languages.rs]
 list_dependencies = "python3 .verify-helper/deps.py {path}"
-compile = "sh -c 'cargo build --release --example $(basename {path} .rs)'"
+compile = "sh -c 'cargo build --release --example $(basename {path} .rs) --quiet'"
 execute = "sh -c 'target/release/examples/$(basename {path} .rs)'"
