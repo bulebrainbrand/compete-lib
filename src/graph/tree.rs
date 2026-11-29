@@ -10,9 +10,9 @@ pub struct Tree {
 }
 
 impl Tree {
-    pub fn new(edges: &Vec<Vec<Edge>>) -> Tree {
+    pub fn new(edges: &[Vec<Edge>]) -> Tree {
         Tree {
-            nodes: (&edges).to_vec(),
+            nodes: edges.to_vec(),
         }
     }
     pub fn from(edges: &Vec<(usize, usize)>) -> Tree {

@@ -1,5 +1,3 @@
-use std::usize;
-
 #[derive(Debug, Clone)]
 ///
 /// e: 単位元
@@ -31,12 +29,13 @@ impl<D: Clone, F: Fn(&D, &D) -> D> SegmentTree<D, F> {
         SegmentTree {
             size,
             data: vec![e.clone(); size * 2],
-            e: e,
+            e,
             op,
         }
     }
-    /// O(n)
-    /// - nは`v.len()`
+    ///  O(n)
+    ///  - nは`v.len()`
+    ///
     /// Vecから構築します。newしてsetをn回呼ぶのに比べてlog nだけ高速です。
     /// 配列の長さがそのままsizeになるので可変長な場合は最大の長さまでeで埋めて伸ばしてください
     /// # Example

@@ -9,12 +9,13 @@ pub struct Edge {
 pub struct Node {
     edges: Vec<Edge>,
 }
+/// 有向重み付きグラフ
 pub struct WeightedDirectedGraph {
     nodes: Vec<Node>,
 }
 
 impl WeightedDirectedGraph {
-    pub fn new(edges: &Vec<Vec<Edge>>) -> WeightedDirectedGraph {
+    pub fn new(edges: &[Vec<Edge>]) -> WeightedDirectedGraph {
         WeightedDirectedGraph {
             nodes: edges.iter().map(|x| Node { edges: x.to_vec() }).collect(),
         }
@@ -44,7 +45,7 @@ impl WeightedDirectedGraph {
         heap.push(Reverse((0, from_node_index)));
         distance[from_node_index] = Some(0);
         while let Some(Reverse((dis, node))) = heap.pop() {
-            if distance[node].map_or(false, |d| d < dis) {
+            if distance[node].is_some_and(|d| d < dis) {
                 continue;
             }
             if node == to_node_index {
@@ -52,7 +53,7 @@ impl WeightedDirectedGraph {
             }
             for edge in &self.nodes[node].edges {
                 let next = dis + edge.weight;
-                if distance[edge.to_node].map_or(false, |d| d <= next) {
+                if distance[edge.to_node].is_some_and(|d| d <= next) {
                     continue;
                 };
                 distance[edge.to_node] = Some(next);
@@ -91,7 +92,7 @@ impl WeightedDirectedGraph {
         heap.push(Reverse((0, from_node_index)));
 
         while let Some(Reverse((dis, node))) = heap.pop() {
-            if distance[node].map_or(false, |d| d < dis) {
+            if distance[node].is_some_and(|d| d < dis) {
                 continue;
             }
             if node == to_node_index {
@@ -107,7 +108,7 @@ impl WeightedDirectedGraph {
             }
             for edge in &self.nodes[node].edges {
                 let next = dis + edge.weight;
-                if distance[edge.to_node].map_or(false, |d| d <= next) {
+                if distance[edge.to_node].is_some_and(|d| d <= next) {
                     continue;
                 };
                 prev[edge.to_node] = Some(node);

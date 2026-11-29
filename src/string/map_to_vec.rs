@@ -148,11 +148,8 @@ impl<S: MapToVec> MapNestStringToVec for Vec<S> {
     fn map_to_bool_vec(&self) -> Option<Vec<Vec<bool>>> {
         let mut outer = vec![];
         for strs in self {
-            let inner = strs.map_to_bool_vec();
-            if inner.is_none() {
-                return None;
-            }
-            outer.push(inner.unwrap());
+            let inner = strs.map_to_bool_vec()?;
+            outer.push(inner);
         }
         Some(outer)
     }

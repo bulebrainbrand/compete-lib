@@ -8,12 +8,13 @@ pub struct Edge {
 pub struct Node {
     edges: Vec<Edge>,
 }
+/// 有向グラフ 重みなし
 pub struct DirectedGraph {
     nodes: Vec<Node>,
 }
 
 impl DirectedGraph {
-    pub fn new(edges: &Vec<Vec<Edge>>) -> DirectedGraph {
+    pub fn new(edges: &[Vec<Edge>]) -> DirectedGraph {
         DirectedGraph {
             nodes: edges.iter().map(|x| Node { edges: x.to_vec() }).collect(),
         }
